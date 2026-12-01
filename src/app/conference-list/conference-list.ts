@@ -1,7 +1,9 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../models/conference';
+import { ConferenceService } from '../services/conference.service';
+import { BookingService } from '../services/booking.service';
 
 @Component({
   selector: 'app-conference-list',
@@ -11,28 +13,24 @@ import { Conference } from '../models/conference';
 })
 export class ConferenceListComponent {
   conferenceSelected = output<Conference>();
-  registrationRequested = output<number>();
-  conferences = input<Conference[]>([]);
+  private readonly conferenceService = inject(ConferenceService);
+  readonly bookingService = inject(BookingService);
   search = signal('');
 
-  // conférences à venir, filtrées par le titre saisi
+  // Le filtrage par titre est centralisé dans ConferenceService.
   filtered = computed(() => {
-    const term = this.search().trim().toLowerCase();
-    const now = new Date();
-    return this.conferences().filter(
-      (c) => c.date >= now && c.title.toLowerCase().includes(term),
-    );
+    return this.conferenceService.filterByTitle(this.search());
   });
 
   remaining(c: Conference): number {
-    return c.maxParticipants - c.nbParticipants;
+    return this.bookingService.remainingPlaces(c);
   }
 
   selectConference(conference: Conference): void {
     this.conferenceSelected.emit(conference);
   }
 
-  requestRegistration(id: number): void {
-    this.registrationRequested.emit(id);
+  register(id: number): void {
+    this.bookingService.register(id);
   }
 }

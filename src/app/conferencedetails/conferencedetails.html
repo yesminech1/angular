@@ -13,14 +13,14 @@
       <p>{{ selected.description }}</p>
       <p><strong>Date :</strong> {{ selected.date | date: 'dd/MM/yyyy' }}</p>
       <p><strong>Lieu :</strong> {{ selected.place }}</p>
-      <p><strong>Participants :</strong> {{ selected.nbParticipants }} / {{ selected.maxParticipants }}</p>
+      <p><strong>Participants :</strong> {{ selected.nbParticipants + bookingService.bookedCount(selected.id) }} / {{ selected.maxParticipants }}</p>
       <button
         class="register"
         type="button"
-        [disabled]="selected.nbParticipants >= selected.maxParticipants"
-        (click)="registrationRequested.emit(selected.id)"
+        [disabled]="bookingService.remainingPlaces(selected) === 0"
+        (click)="register(selected.id)"
       >
-        {{ selected.nbParticipants >= selected.maxParticipants ? 'Conférence complète' : "S'inscrire" }}
+        {{ bookingService.remainingPlaces(selected) === 0 ? 'Conférence complète' : "S'inscrire" }}
       </button>
     </article>
   } @else {

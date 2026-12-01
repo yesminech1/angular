@@ -2,14 +2,8 @@
 <app-navbar />
 <main>
   <app-profile />
-  <app-conference-list
-    [conferences]="conferences()"
-    (conferenceSelected)="selectedConferenceId.set($event.id)"
-  />
-  <app-conferencedetails
-    [conference]="selectedConference()"
-    (registrationRequested)="register($event)"
-  />
+  <app-conference-list (conferenceSelected)="selectedConference = $event" />
+  <app-conferencedetails [conference]="selectedConference" />
   <app-friends />
   <app-notifications />
 </main>

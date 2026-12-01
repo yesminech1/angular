@@ -1,7 +1,8 @@
 <nav class="navbar">
   <a href="#">Accueil</a>
   <a href="#profil">Profil</a>
-  <a href="#conference-list">Conférences</a>
+  <a href="#conference-list">Conférences ({{ conferenceService.conferenceCount() }})</a>
+  <a href="#conference-list">Réservations ({{ bookingService.totalBookings() }})</a>
   <a href="#amis">Amis</a>
   <a href="#notifications">Notifications</a>
 </nav>

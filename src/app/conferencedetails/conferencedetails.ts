@@ -1,6 +1,7 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Conference } from '../models/conference';
+import { BookingService } from '../services/booking.service';
 
 @Component({
   selector: 'app-conferencedetails',
@@ -10,5 +11,9 @@ import { Conference } from '../models/conference';
 })
 export class ConferenceDetails {
   conference = input<Conference | null>(null);
-  registrationRequested = output<number>();
+  readonly bookingService = inject(BookingService);
+
+  register(id: number): void {
+    this.bookingService.register(id);
+  }
 }

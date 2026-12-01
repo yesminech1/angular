@@ -2,7 +2,7 @@
   <div class="head">
     <div class="icon">📅</div>
     <div>
-      <h2>Liste des conférences à venir</h2>
+      <h2>Liste des conférences</h2>
       <p class="sub">Cliquez sur une conférence pour afficher ses détails.</p>
     </div>
   </div>
@@ -25,7 +25,7 @@
           [class.orange]="remaining(c) > 0 && remaining(c) < 10"
           [class.red]="remaining(c) === 0"
           [disabled]="remaining(c) === 0"
-          (click)="requestRegistration(c.id)"
+          (click)="register(c.id)"
         >
           S'inscrire
         </button>

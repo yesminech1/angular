@@ -12,6 +12,13 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Services et injection de dépendances
+
+- `ConferenceService` centralise le catalogue, le filtrage par titre et le nombre de conférences affiché dans la navigation.
+- `BookingService` gère les inscriptions, le nombre de places restantes et le total des réservations avec des Signals.
+- Les deux services utilisent `providedIn: 'root'` : Angular fournit une instance partagée dans toute l’application. Le compteur affiché dans `Navbar` reste donc synchronisé avec les inscriptions faites depuis la liste ou les détails.
+- `ConferenceListComponent` conserve uniquement l’affichage, la saisie du filtre et la sélection. `Navbar` affiche le total fourni par `BookingService`; elle ne récupère ni ne filtre le catalogue et n’instancie aucun composant.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
