@@ -1,0 +1,29 @@
+<section class="card" id="conference-details" aria-live="polite">
+  <div class="head">
+    <div class="icon" aria-hidden="true">🔎</div>
+    <div>
+      <h2>Détails de la conférence</h2>
+      <p class="sub">Les informations de la conférence sélectionnée.</p>
+    </div>
+  </div>
+
+  @if (conference(); as selected) {
+    <article class="details">
+      <h3>{{ selected.title }}</h3>
+      <p>{{ selected.description }}</p>
+      <p><strong>Date :</strong> {{ selected.date | date: 'dd/MM/yyyy' }}</p>
+      <p><strong>Lieu :</strong> {{ selected.place }}</p>
+      <p><strong>Participants :</strong> {{ selected.nbParticipants }} / {{ selected.maxParticipants }}</p>
+      <button
+        class="register"
+        type="button"
+        [disabled]="selected.nbParticipants >= selected.maxParticipants"
+        (click)="registrationRequested.emit(selected.id)"
+      >
+        {{ selected.nbParticipants >= selected.maxParticipants ? 'Conférence complète' : "S'inscrire" }}
+      </button>
+    </article>
+  } @else {
+    <p class="empty">Sélectionnez une conférence dans la liste pour afficher ses détails.</p>
+  }
+</section>

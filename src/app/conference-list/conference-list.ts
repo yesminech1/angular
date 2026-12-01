@@ -1,8 +1,7 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../models/conference';
-import { ConferenceList } from '../models/conference-list';
 
 @Component({
   selector: 'app-conference-list',
@@ -11,7 +10,9 @@ import { ConferenceList } from '../models/conference-list';
   styleUrl: './conference-list.css',
 })
 export class ConferenceListComponent {
-  conferences = signal<Conference[]>(ConferenceList);
+  conferenceSelected = output<Conference>();
+  registrationRequested = output<number>();
+  conferences = input<Conference[]>([]);
   search = signal('');
 
   // conférences à venir, filtrées par le titre saisi
@@ -27,13 +28,11 @@ export class ConferenceListComponent {
     return c.maxParticipants - c.nbParticipants;
   }
 
-  register(id: number): void {
-    this.conferences.update((list) =>
-      list.map((c) =>
-        c.id === id && this.remaining(c) > 0
-          ? { ...c, nbParticipants: c.nbParticipants + 1 }
-          : c,
-      ),
-    );
+  selectConference(conference: Conference): void {
+    this.conferenceSelected.emit(conference);
+  }
+
+  requestRegistration(id: number): void {
+    this.registrationRequested.emit(id);
   }
 }
