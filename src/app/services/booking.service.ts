@@ -10,6 +10,9 @@ export class BookingService {
   readonly totalBookings = computed(() =>
     Object.values(this.bookingCounts()).reduce((total, count) => total + count, 0),
   );
+  readonly bookedConferences = computed(() =>
+    this.conferenceService.conferences().filter((conference) => this.bookedCount(conference.id) > 0),
+  );
 
   bookedCount(conferenceId: number): number {
     return this.bookingCounts()[conferenceId] ?? 0;

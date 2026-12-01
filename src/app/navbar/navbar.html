@@ -1,8 +1,8 @@
 <nav class="navbar">
-  <a href="#">Accueil</a>
-  <a href="#profil">Profil</a>
-  <a href="#conference-list">Conférences ({{ conferenceService.conferenceCount() }})</a>
-  <a href="#conference-list">Réservations ({{ bookingService.totalBookings() }})</a>
-  <a href="#amis">Amis</a>
-  <a href="#notifications">Notifications</a>
+  <a routerLink="/accueil" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+  <a routerLink="/profil" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Profil</a>
+  <a routerLink="/conferences" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Conférences ({{ conferenceService.conferenceCount() }})</a>
+  <a routerLink="/amis" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Amis</a>
+  <a routerLink="/notifications" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Notifications</a>
+  <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Admin</a>
 </nav>

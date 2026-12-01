@@ -1,0 +1,6 @@
+<div class="page-content">
+  <app-conference-list (conferenceSelected)="selectedConference.set($event)" />
+  @if (selectedConference(); as selected) {
+    <app-conferencedetails [conference]="selected" />
+  }
+</div>

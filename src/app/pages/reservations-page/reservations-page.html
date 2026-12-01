@@ -1,0 +1,18 @@
+<section class="card">
+  <div class="heading">
+    <div class="icon" aria-hidden="true">🎟️</div>
+    <div>
+      <h2>Mes réservations</h2>
+      <p class="sub">Total des inscriptions : {{ bookingService.totalBookings() }}</p>
+    </div>
+  </div>
+
+  @for (conference of bookingService.bookedConferences(); track conference.id) {
+    <article class="reservation">
+      <h3>{{ conference.title }}</h3>
+      <p>{{ bookingService.bookedCount(conference.id) }} place(s) réservée(s)</p>
+    </article>
+  } @empty {
+    <p class="empty">Vous n'avez pas encore de réservation.</p>
+  }
+</section>

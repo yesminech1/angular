@@ -1,0 +1,24 @@
+.card {
+  padding: 24px;
+  background: white;
+  border-left: 5px solid #0f766e;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+.heading { display: flex; gap: 18px; align-items: center; margin-bottom: 20px; }
+.icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e0fbf8;
+  font-size: 28px;
+}
+h2 { margin: 0; color: #173b67; }
+.sub { margin: 5px 0 0; color: #6b7280; }
+.reservation { padding: 16px; margin-top: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
+.reservation h3 { margin: 0 0 6px; color: #173b67; }
+.reservation p { margin: 0; }
+.empty { color: #6b7280; font-style: italic; }

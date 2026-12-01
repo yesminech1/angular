@@ -18,6 +18,7 @@ Once the server is running, open your browser and navigate to `http://localhost:
 - `BookingService` gère les inscriptions, le nombre de places restantes et le total des réservations avec des Signals.
 - Les deux services utilisent `providedIn: 'root'` : Angular fournit une instance partagée dans toute l’application. Le compteur affiché dans `Navbar` reste donc synchronisé avec les inscriptions faites depuis la liste ou les détails.
 - `ConferenceListComponent` conserve uniquement l’affichage, la saisie du filtre et la sélection. `Navbar` affiche le total fourni par `BookingService`; elle ne récupère ni ne filtre le catalogue et n’instancie aucun composant.
+- `app.routes.ts` associe les entrées Accueil, Profil, Conférences, Amis, Notifications et Admin à leur page Angular. La navigation utilise `RouterLink` et le contenu de la page active s’affiche dans `RouterOutlet`.
 
 ## Code scaffolding
 

@@ -14,3 +14,4 @@
   border-radius: 8px;
 }
 .navbar a:hover { background: #eaf2fb; }
+.navbar a.active { background: #e0fbf8; color: #0f766e; }
